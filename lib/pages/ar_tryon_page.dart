@@ -55,9 +55,10 @@ class _ARTryOnPageState extends State<ARTryOnPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Try On Glasses'),
-        backgroundColor: Colors.black,
+        backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
       ),
       body: Stack(

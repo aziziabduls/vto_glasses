@@ -122,9 +122,6 @@ class _MyHomePageState extends State<MyHomePage> {
                       ),
                     ),
                     SizedBox(height: 12),
-                    // Pindah ke halaman AR dengan filter swipe
-                    const SizedBox.shrink(),
-                    SizedBox(height: 2),
                     SizedBox(
                       width: double.infinity,
                       child: CustomRichText(
