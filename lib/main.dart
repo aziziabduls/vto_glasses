@@ -1,3 +1,4 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:vto_glasses/custom_richtext.dart';
 import 'package:vto_glasses/pages/ar_tryon_page.dart';
@@ -35,14 +36,16 @@ class _MyHomePageState extends State<MyHomePage> {
   // Tambah list dummy model
   final List<Map<String, String>> glassesList = [
     {
-      'obj': 'assets/models/glasses1.obj',
+      'obj': 'assets/models/glasses2.obj',
       'tex': 'assets/models/trigrid1.png',
       'label': 'Glasses 1',
+      'price': 'IDR 373.378',
     },
     {
-      'obj': 'assets/models/glasses2.obj',
+      'obj': 'assets/models/glasses1.obj',
       'tex': 'assets/models/trigrid2.png',
       'label': 'Glasses 2',
+      'price': 'IDR 450.000',
     }
   ];
 
@@ -74,12 +77,34 @@ class _MyHomePageState extends State<MyHomePage> {
                   spacing: 10,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Virtual Try On",
-                      style: TextStyle(
-                        fontSize: 32,
-                        wordSpacing: -2,
-                        fontWeight: FontWeight.bold,
+                    SizedBox(
+                      height: 60,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            "Virtual Try On ",
+                            style: TextStyle(
+                              fontSize: 32,
+                              wordSpacing: -2,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          DefaultTextStyle(
+                            style: const TextStyle(
+                              fontSize: 42.0,
+                            ),
+                            child: AnimatedTextKit(
+                              repeatForever: true,
+                              animatedTexts: [
+                                RotateAnimatedText('👓'),
+                                RotateAnimatedText('🕶️'),
+                                RotateAnimatedText('🥽'),
+                              ],
+                              onTap: () {},
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     Text(
@@ -134,10 +159,10 @@ class _MyHomePageState extends State<MyHomePage> {
                         segments: [
                           RichTextSegment(
                             text:
-                                'Dengan menggunakan fitur ini, Anda menyetujui ',
+                                'With the use of this Virtual Try-On feature, you agree to our ',
                           ),
                           RichTextSegment(
-                            text: 'Syarat & Ketentuan',
+                            text: 'Terms & Conditions',
                             style: TextStyle(
                               color: Colors.purple.shade300,
                               // fontWeight: FontWeight.w900,

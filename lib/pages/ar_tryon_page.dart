@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_3d_controller/flutter_3d_controller.dart';
 import 'package:vto_glasses/ar_channel.dart';
 
 class ARTryOnPage extends StatefulWidget {
@@ -73,7 +74,7 @@ class _ARTryOnPageState extends State<ARTryOnPage> {
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
-              height: 180,
+              height: 100,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.bottomCenter,
@@ -92,36 +93,83 @@ class _ARTryOnPageState extends State<ARTryOnPage> {
                   return AnimatedScale(
                     scale: isActive ? 1.0 : 0.9,
                     duration: const Duration(milliseconds: 200),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color:
-                                isActive ? Colors.purpleAccent : Colors.white24,
-                            width: isActive ? 2 : 1,
-                          ),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color:
+                              isActive ? Colors.purpleAccent : Colors.white24,
+                          width: isActive ? 2 : 1,
                         ),
-                        child: Center(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.remove_red_eye,
-                                  color: Colors.white,
-                                  size: isActive ? 40 : 32),
-                              const SizedBox(height: 8),
-                              Text(
-                                item['label'] ?? 'Glasses',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: isActive ? 16 : 14,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Row(
+                          spacing: 6,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Icon(
+                            //   Icons.remove_red_eye,
+                            //   color: Colors.white,
+                            //   size: isActive ? 40 : 32,
+                            // ),
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: Colors.grey[200],
                               ),
-                            ],
-                          ),
+                              height: 60,
+                              width: 60,
+                              child: Flutter3DViewer.obj(
+                                // src: 'assets/flutter_dash.obj',
+                                src: item['obj']!,
+                                scale: 7,
+                                // Initial scale of obj model
+                                cameraX: 0,
+                                // Initial cameraX position of obj model
+                                cameraY: 1,
+                                //Initial cameraY position of obj model
+                                cameraZ: 10,
+                                //Initial cameraZ position of obj model
+                                //This callBack will return the loading progress value between 0 and 1.0
+                                onProgress: (double progressValue) {
+                                  debugPrint(
+                                      'model loading progress : $progressValue');
+                                },
+                                //This callBack will call after model loaded successfully and will return model address
+                                onLoad: (String modelAddress) {
+                                  debugPrint('model loaded : $modelAddress');
+                                },
+                                //this callBack will call when model failed to load and will return failure erro
+                                onError: (String error) {
+                                  debugPrint('model failed to load : $error');
+                                },
+                              ),
+                            ),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item['label'] ?? 'Glasses',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: isActive ? 16 : 14,
+                                    // fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Text(
+                                  item['price'] ?? '',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontSize: isActive ? 16 : 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            )
+                          ],
                         ),
                       ),
                     ),

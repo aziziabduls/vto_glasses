@@ -83,7 +83,8 @@ class AugmentedFacesPlatformView(private val activity: Activity) : PlatformView,
     private val displayRotationHelper: DisplayRotationHelper = DisplayRotationHelper(activity)
     private val backgroundRenderer = BackgroundRenderer()
     private val glassesObject = ObjectRenderer()
-    private val headOccluder = ObjOccluderRenderer("models/headOccluder.obj")
+    // private val headOccluder = ObjOccluderRenderer("models/headOccluder.obj")
+    private val headOccluder = ObjOccluderRenderer("models/head_occluder.obj")
     private val glassesMatrix = FloatArray(16)
     
     @Volatile
@@ -284,16 +285,21 @@ class AugmentedFacesPlatformView(private val activity: Activity) : PlatformView,
         // X: positive moves right
         Matrix.translateM(headMatrix, 0, 
             0.0f,      // X: centered
+            // 0.003f,     // Y: slightly up to cover forehead
             0.005f,     // Y: slightly up to cover forehead
-            0.12f      // Z: slightly back to cover skull
+            // 0.12f      // Z: slightly back to cover skull
+            -0.005f      // Z: slightly back to cover skull
         )
         
         // Scale to cover full head including hair and ears
         // Make it large enough to prevent glasses from clipping through
         Matrix.scaleM(headMatrix, 0,
-            0.0085f,     // X: wider to cover ears
-            0.010f,     // Y: taller to cover top of head/hair
-            0.015f      // Z: deeper to cover back of head
+            // 0.0085f,     // X: wider to cover ears
+            // 0.010f,     // Y: taller to cover top of head/hair
+            // 0.015f      // Z: deeper to cover back of head
+            0.95f, 
+            1.095f,
+            -0.925f,
         )
         
         // Calculate Model-View-Projection matrix
